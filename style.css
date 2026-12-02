@@ -3,7 +3,7 @@
   --tray-shadow: rgba(47, 36, 24, .15);
   --bg: #fbf6ef;
   --text: #2f2418;
-  --muted: #7d6b58;
+  --muted: #6f5e4c;
   --accent: #b3262e;
   --pine: #1f6b4a;
   --tray: #d9dde2;
@@ -26,7 +26,7 @@
   --oat-flake: #f3dfb6;
   --meringue: #fffaf0;
   --meringue-edge: #cdb89a;
-  --snow: #c9d8e6;
+  --snow: #d8e1e9; /* Text passes over the flakes: keep it at 4.5:1 or more. */
   --steam: #ffffff;
 }
 
@@ -42,7 +42,7 @@
   --tray-shadow: rgba(0, 0, 0, .35);
   --chip: #27333e;
   --chip-picked-text: #17271f;
-  --snow: #62707e;
+  --snow: #3e4954;
 }
 
 * { box-sizing: border-box; }

@@ -7,6 +7,7 @@
   const picked = new Set();
   const chipButtons = new Map();
   let shownCookie = null;
+  let trayCookies = [];
 
   const chips = document.querySelector('#chips');
   const tray = document.querySelector('#tray');
@@ -34,23 +35,27 @@
     return el;
   }
 
-  function drawCookie({ shapes, slots }, toppings, fresh) {
-    const svg = svgElement('svg', fresh ? 'cookie fresh' : 'cookie', { viewBox: '0 0 60 80' });
-    svg.append(...shapes.map(shape => svgElement(...shape)));
-    svg.append(...toppings.map(({ emoji }, i) => {
+  function drawToppings({ slots }, toppings) {
+    return toppings.map(({ emoji }, i) => {
       const [x, y] = slots[i];
       const el = svgElement('text', 'topping', { x, y });
       el.textContent = emoji;
       return el;
-    }));
-    if (fresh) svg.append(svgElement('path', 'steam', { d: STEAM }));
-    return svg;
+    });
+  }
+
+  // Returns the parts of a cookie that renderTray() keeps hold of.
+  function drawCookie({ shapes }) {
+    const svg = svgElement('svg', 'cookie fresh', { viewBox: '0 0 60 80' });
+    const toppings = svgElement('g', 'toppings', {});
+    svg.append(...shapes.map(shape => svgElement(...shape)), toppings, svgElement('path', 'steam', { d: STEAM }));
+    return { svg, toppings };
   }
 
   function renderTray() {
     const cookie = suggestCookie(picked);
-    const fresh = cookie !== shownCookie;
-    shownCookie = cookie;
+    const look = cookie && LOOKS[cookie.look];
+    const decorations = decorateCookies(picked);
     const names = INGREDIENTS.filter(({ id }) => picked.has(id)).map(({ name }) => name.toLowerCase());
 
     cookieName.textContent = cookie ? cookie.name : emptyTray.name;
@@ -58,7 +63,15 @@
     tray.setAttribute('aria-label', cookie
       ? `A baking tray of ${cookie.name} decorated with ${names.join(', ')}`
       : emptyTray.label);
-    tray.replaceChildren(...decorateCookies(picked).map(toppings => drawCookie(LOOKS[cookie.look], toppings, fresh)));
+
+    // Replacing a cookie's SVG would cut its animation short, so bake new ones
+    // only when the cookie changes. Otherwise just swap the toppings.
+    if (cookie !== shownCookie) {
+      shownCookie = cookie;
+      trayCookies = decorations.map(() => drawCookie(look));
+      tray.replaceChildren(...trayCookies.map(({ svg }) => svg));
+    }
+    trayCookies.forEach(({ toppings }, i) => toppings.replaceChildren(...drawToppings(look, decorations[i])));
   }
 
   function render() {
