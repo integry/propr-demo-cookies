@@ -90,6 +90,33 @@ globalThis.CookieJar = (() => {
     return best;
   }
 
+  const HANDFUL = { min: 4, max: 6 };
+
+  function shuffle(items, random) {
+    const shuffled = [...items];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  // Returns the ids of a random handful of ingredients. Purely random handfuls
+  // are nearly always Kitchen Sink Cookies, so start from a random recipe and top
+  // it up with extras. Never makes the `avoid` cookie, so each surprise is new.
+  function surpriseIngredients(avoid = null, random = Math.random) {
+    const [recipe] = shuffle([...COOKIES, KITCHEN_SINK].filter(cookie => cookie !== avoid), random);
+    const size = HANDFUL.min + Math.floor(random() * (HANDFUL.max - HANDFUL.min + 1));
+    const handful = [...recipe.needs];
+    for (const { id } of shuffle(INGREDIENTS, random)) {
+      if (handful.length >= size) break;
+      if (handful.includes(id)) continue;
+      if (avoid && suggestCookie([...handful, id]) === avoid) continue;
+      handful.push(id);
+    }
+    return handful;
+  }
+
   const COOKIES_ON_TRAY = 4;
   const TOPPINGS_PER_COOKIE = 3;
 
@@ -104,5 +131,5 @@ globalThis.CookieJar = (() => {
       Array.from({ length: perCookie }, (_, i) => chosen[(cookie * perCookie + i) % chosen.length]));
   }
 
-  return { INGREDIENTS, COOKIES, KITCHEN_SINK, suggestCookie, decorateCookies };
+  return { INGREDIENTS, COOKIES, KITCHEN_SINK, suggestCookie, surpriseIngredients, decorateCookies };
 })();

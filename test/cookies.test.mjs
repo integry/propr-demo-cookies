@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import '../cookies.js';
 
-const { INGREDIENTS, COOKIES, suggestCookie, decorateCookies } = globalThis.CookieJar;
+const { INGREDIENTS, COOKIES, KITCHEN_SINK, suggestCookie, surpriseIngredients, decorateCookies } = globalThis.CookieJar;
 const ids = INGREDIENTS.map(({ id }) => id);
 
 test('pantry has the twelve ingredients, each with an emoji', () => {
@@ -50,6 +50,23 @@ test('every picked ingredient, and nothing else, decorates the tray', () => {
     assert.deepEqual(new Set(row.flat().map(({ id }) => id)), new Set(picked));
     for (const toppings of row) assert.equal(new Set(toppings).size, toppings.length);
   }
+});
+
+test('a surprise is a handful of distinct ingredients making a different cookie', () => {
+  for (const avoid of [null, ...COOKIES, KITCHEN_SINK]) {
+    for (let i = 0; i < 300; i++) {
+      const handful = surpriseIngredients(avoid);
+      assert.ok(handful.length >= 4 && handful.length <= 6, handful.join());
+      assert.equal(new Set(handful).size, handful.length);
+      for (const id of handful) assert.ok(ids.includes(id), id);
+      assert.notEqual(suggestCookie(handful), avoid);
+    }
+  }
+});
+
+test('surprises can make every cookie', () => {
+  const made = new Set(Array.from({ length: 3000 }, () => suggestCookie(surpriseIngredients())));
+  assert.deepEqual(made, new Set([...COOKIES, KITCHEN_SINK]));
 });
 
 test('page loads the logic as a classic script before the app, so file:// works', () => {
