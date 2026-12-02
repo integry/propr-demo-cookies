@@ -55,5 +55,5 @@ test('every picked ingredient, and nothing else, decorates the tray', () => {
 test('page loads the logic as a classic script before the app, so file:// works', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map(([tag]) => tag);
-  assert.deepEqual(scripts, ['<script src="cookies.js">', '<script src="looks.js">', '<script src="app.js">']);
+  assert.deepEqual(scripts, ['<script src="theme.js">', '<script src="cookies.js">', '<script src="looks.js">', '<script src="app.js">']);
 });
