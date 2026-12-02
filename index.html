@@ -15,17 +15,22 @@
   <main>
     <section class="pantry" aria-labelledby="pantry-title">
       <h2 id="pantry-title">In the pantry</h2>
-      <!-- Ingredient chips go here -->
-      <p class="placeholder">Nothing here yet.</p>
+      <ul class="chips" id="chips" role="list"></ul>
+      <noscript><p class="placeholder">Turn on JavaScript to open the pantry.</p></noscript>
     </section>
 
     <section class="tray-area" aria-labelledby="tray-title">
       <h2 id="tray-title">On the baking tray</h2>
-      <div class="tray" role="img" aria-label="An empty baking tray"></div>
+      <div class="tray" id="tray" role="img" aria-label="An empty baking tray"></div>
+      <div class="suggestion" role="status" aria-atomic="true">
+        <p class="cookie-name" id="cookie-name">The tray is waiting!</p>
+        <p class="cookie-description" id="cookie-description">Pick a few ingredients from the pantry and we'll find a cookie to bake.</p>
+      </div>
     </section>
   </main>
 
   <footer>Built by AI agents with ProPR</footer>
+  <script src="cookies.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
