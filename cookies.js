@@ -21,41 +21,49 @@ globalThis.CookieJar = (() => {
   const COOKIES = [
     {
       name: 'Gingerbread People',
+      look: 'gingerbread',
       needs: ['flour', 'butter', 'ginger', 'cinnamon'],
       description: 'Spicy little folk with excellent posture. Eat the evidence, feet first.',
     },
     {
       name: 'Candy Cane Crinkles',
+      look: 'candy-cane',
       needs: ['flour', 'butter', 'chocolate', 'peppermint'],
       description: 'Fudgy, crackly and minty fresh. Basically a snowball fight for your mouth.',
     },
     {
       name: 'Jammy Linzer Stars',
+      look: 'linzer-star',
       needs: ['flour', 'butter', 'almonds', 'jam'],
       description: 'Nutty stars with a jammy window, so you can see the joy inside.',
     },
     {
       name: 'Sprinkle Sugar Cookies',
+      look: 'sprinkle',
       needs: ['flour', 'butter', 'sugar', 'eggs', 'sprinkles'],
       description: 'Dressed up for the party. You will be finding sprinkles until Easter.',
     },
     {
       name: 'Snowy Snickerdoodles',
+      look: 'snickerdoodle',
       needs: ['flour', 'butter', 'sugar', 'cinnamon'],
       description: 'Pillowy, cinnamon-dusted and just as fun to say as they are to eat.',
     },
     {
       name: 'Fireside Oat Cookies',
+      look: 'oat',
       needs: ['butter', 'oats', 'chocolate'],
       description: 'Chewy, chocolatey and best enjoyed in very thick socks.',
     },
     {
       name: 'Peppermint Meringue Kisses',
+      look: 'meringue',
       needs: ['sugar', 'eggs', 'peppermint'],
       description: 'Light as a snowflake and gone just as quickly.',
     },
     {
       name: 'Reindeer Shortbread',
+      look: 'shortbread',
       needs: ['flour', 'butter', 'sugar'],
       description: 'Three ingredients, zero drama. Leave a few out for the reindeer.',
     },
@@ -63,6 +71,7 @@ globalThis.CookieJar = (() => {
 
   const KITCHEN_SINK = {
     name: 'Kitchen Sink Cookies',
+    look: 'kitchen-sink',
     needs: [],
     description: 'No recipe, no rules. Toss it all in a bowl and believe in Christmas magic.',
   };

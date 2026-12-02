@@ -1,6 +1,7 @@
 // Cookie Jar: connects the pantry chips to the baking tray.
 (() => {
   const { INGREDIENTS, suggestCookie, decorateCookies } = globalThis.CookieJar;
+  const LOOKS = globalThis.CookieLooks;
   const picked = new Set();
 
   const chips = document.querySelector('#chips');
@@ -20,6 +21,25 @@
     return el;
   }
 
+  function svgElement(tag, className, attributes) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    el.setAttribute('class', className);
+    for (const [name, value] of Object.entries(attributes)) el.setAttribute(name, value);
+    return el;
+  }
+
+  function drawCookie({ shapes, slots }, toppings) {
+    const svg = svgElement('svg', 'cookie', { viewBox: '0 0 60 80' });
+    svg.append(...shapes.map(shape => svgElement(...shape)));
+    svg.append(...toppings.map(({ emoji }, i) => {
+      const [x, y] = slots[i];
+      const el = svgElement('text', 'topping', { x, y });
+      el.textContent = emoji;
+      return el;
+    }));
+    return svg;
+  }
+
   function renderTray() {
     const cookie = suggestCookie(picked);
     const names = INGREDIENTS.filter(({ id }) => picked.has(id)).map(({ name }) => name.toLowerCase());
@@ -29,11 +49,7 @@
     tray.setAttribute('aria-label', cookie
       ? `A baking tray of ${cookie.name} decorated with ${names.join(', ')}`
       : emptyTray.label);
-    tray.replaceChildren(...decorateCookies(picked).map(toppings => {
-      const el = element('span', 'cookie');
-      el.append(...toppings.map(({ emoji }) => element('span', 'topping', emoji)));
-      return el;
-    }));
+    tray.replaceChildren(...decorateCookies(picked).map(toppings => drawCookie(LOOKS[cookie.look], toppings)));
   }
 
   for (const { id, name, emoji } of INGREDIENTS) {
