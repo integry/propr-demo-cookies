@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+  --tray-shadow: rgba(47, 36, 24, .15);
   --bg: #fbf6ef;
   --text: #2f2418;
   --muted: #7d6b58;
@@ -24,6 +26,20 @@
   --oat-flake: #f3dfb6;
   --meringue: #fffaf0;
   --meringue-edge: #cdb89a;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #19212a;
+  --text: #fff1dc;
+  --muted: #c6bdaf;
+  --accent: #ffa599;
+  --pine: #a3d5b5;
+  --tray: #788592;
+  --tray-rim: #a5afb9;
+  --tray-shadow: rgba(0, 0, 0, .35);
+  --chip: #27333e;
+  --chip-picked-text: #17271f;
 }
 
 * { box-sizing: border-box; }
@@ -68,11 +84,11 @@ h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .08em; color:
   border-radius: 14px;
   background: var(--tray);
   border: 10px solid var(--tray-rim);
-  box-shadow: 0 10px 30px rgba(47, 36, 24, .15);
+  box-shadow: 0 10px 30px var(--tray-shadow);
 }
 
 .chips { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 0; padding: 0; }
-.chip {
+.chip, .theme-toggle {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
@@ -85,8 +101,9 @@ h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .08em; color:
   font: inherit;
   cursor: pointer;
 }
-.chip:hover { border-color: var(--accent); }
-.chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.theme-toggle[hidden] { display: none; }
+.chip:hover, .theme-toggle:hover { border-color: var(--accent); }
+.chip:focus-visible, .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .chip[aria-pressed="true"] { background: var(--pine); color: var(--chip-picked-text); }
 .chip[aria-pressed="true"]::after { content: "✓"; content: "✓" / ""; font-weight: bold; }
 .chip-emoji { font-size: 1.25rem; }
@@ -128,3 +145,9 @@ h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .08em; color:
 .cookie-description { margin: .4rem 0 0; }
 
 footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body, h1, h2, .tagline, .placeholder, .cookie-name, footer, .chip, .theme-toggle, .tray {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+}
